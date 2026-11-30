@@ -31,7 +31,9 @@ jobs:
         run: npm ci
 
       - name: Build full bundle (with LibreOffice WASM)
-        run: npx vite build --base=/${{ github.event.repository.name }}/
+        run: |
+          npx vite build --base=/${{ github.event.repository.name }}/
+          if [ -f dist/tools.html ]; then cp dist/tools.html dist/index.html; fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
