@@ -32,9 +32,7 @@ jobs:
 
       - name: Build tools-only UI and copy LibreOffice WASM
         run: |
-         npx cross-env SIMPLE_MODE=true vite build --base=/${{ github.event.repository.name }}/
-         mkdir -p dist/libreoffice-wasm
-         cp -r public/libreoffice-wasm/* dist/libreoffice-wasm/ 2>/dev/null || true
+         npm run build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
