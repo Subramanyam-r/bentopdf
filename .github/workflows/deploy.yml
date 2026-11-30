@@ -30,10 +30,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build full bundle (with LibreOffice WASM)
+      - name: Build tools-only UI and copy LibreOffice WASM
         run: |
-          npx vite build --base=/${{ github.event.repository.name }}/
-          if [ -f dist/tools.html ]; then cp dist/tools.html dist/index.html; fi
+         npx cross-env SIMPLE_MODE=true vite build --base=/${{ github.event.repository.name }}/
+         mkdir -p dist/libreoffice-wasm
+         cp -r public/libreoffice-wasm/* dist/libreoffice-wasm/ 2>/dev/null || true
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
